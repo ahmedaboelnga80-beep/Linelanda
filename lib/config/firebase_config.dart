@@ -21,4 +21,9 @@ class FirebaseConfig {
 
   /// Default official InstaPay & Vodafone Cash collection number.
   static const String defaultPaymentPhone = '01050292410';
+
+  /// Live Google Drive Apps Script Web App URL for auto-uploading Delivery
+  /// Proof PDFs to `ahmedaboelnga80@gmail.com`.
+  static const String defaultDriveWebhookUrl =
+      'https://script.google.com/macros/s/AKfycbyBIPylQDakzFW1lUTBC0OftBXSvmc0xnyYoPZk3oac8iHFs7dQbLR91nOMURXtM0Vk/exec';
 }

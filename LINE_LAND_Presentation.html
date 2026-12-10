@@ -1,0 +1,526 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LINE LAND — العرض التقديمي ودليل الاستخدام الكامل</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .slide-fade { animation: slideIn 0.22s ease-out; }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .copy-toast { transition: opacity 0.2s ease; }
+  </style>
+<style>:root{--background:#f4f6f9;--card:#ffffff;--border:#e2e8f0;--foreground:#0f172a;--muted-foreground:#475569;--primary:#059669;--primary-foreground:#ffffff;--secondary:#ecfdf5;--secondary-foreground:#065f46;--success:#059669;--warning:#d97706;--link:#2563eb;}body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;}</style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4">
+
+    <!-- Top Presentation Bar -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center font-black text-base shrink-0">
+          LL
+        </div>
+        <div class="min-w-0">
+          <div class="font-extrabold text-sm sm:text-base truncate">LINE LAND — العرض التقديمي ودليل التشغيل</div>
+          <div class="text-xs text-[var(--muted-foreground)] truncate">إدارة مكاتب الدليفري والمناديب • Firebase • PDF على Google Drive</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="slideCounter" class="text-xs font-bold px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] tabular-nums">1 / 11</span>
+        <button id="prevBtn" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs font-bold hover:opacity-85 cursor-pointer">السابق</button>
+        <button id="nextBtn" class="px-3 py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90 cursor-pointer">التالي</button>
+      </div>
+    </header>
+
+    <!-- Slide Navigation Strip -->
+    <nav id="slideNav" class="flex gap-1.5 overflow-x-auto pb-1 whitespace-nowrap"></nav>
+
+    <!-- Main Slide Stage -->
+    <main id="slideStage" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-7 min-h-[440px] slide-fade"></main>
+
+    <!-- Bottom Keyboard Hint & Toast -->
+    <footer class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] px-1">
+      <span>يمكنك التنقل بين الشرائح باستخدام أسهم لوحة المفاتيح (يمين / يسار) أو الضغط على أرقام الشرائح بالأعلى.</span>
+      <span id="toast" class="copy-toast opacity-0 font-bold text-[var(--success)]">تم النسخ بنجاح ✓</span>
+    </footer>
+  </div>
+
+  <script>
+    const slides = [
+      {
+        tab: '1. الغلاف',
+        badge: 'نظرة شاملة على المنظومة',
+        title: 'منظومة LINE LAND لإدارة مكاتب الدليفري والمناديب',
+        subtitle: 'الحل المتكامل B2B لربط مكاتب الدليفري والطيارين والإدارة في نظام واحد لحظي يعمل على الأندرويد واللاب توب والويب.',
+        render: () => `
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-5">
+            <div class="p-4 rounded-2xl border border-[var(--border)] bg-[var(--background)] space-y-2">
+              <div class="text-xs font-bold text-[var(--primary)]">الواجهة الأولى</div>
+              <div class="font-extrabold text-base">بوابة مكتب الدليفري</div>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">تسجيل الأوردرات في أقل من 15 ثانية بالإكمال التلقائي للعميل، قبول المناديب الجدد، تقفيل العُهدة اليومية، وشحن المحفظة.</p>
+            </div>
+            <div class="p-4 rounded-2xl border border-[var(--border)] bg-[var(--background)] space-y-2">
+              <div class="text-xs font-bold text-[var(--success)]">الواجهة الثانية</div>
+              <div class="font-extrabold text-base">بوابة المندوب / الدليفري</div>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">واجهة منفصلة تماماً للطيار لاستلام الأوردرات، الاتصال وواتساب وخرائط جوجل، وتصوير المنتج كـ PDF مرفوع تلقائياً لـ Google Drive.</p>
+            </div>
+            <div class="p-4 rounded-2xl border border-[var(--border)] bg-[var(--background)] space-y-2">
+              <div class="text-xs font-bold text-[var(--warning)]">الواجهة الثالثة (لك وحدك)</div>
+              <div class="font-extrabold text-base">داشبورد الإدارة (Admin)</div>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">لوحة تحكم مستقلة على سطح المكتب وموبايلك لمتابعة المكاتب، مراجعة صور الشحن على 01050292410، وإضافة الرصيد وأرشيف الـ PDF.</p>
+            </div>
+          </div>
+
+          <div class="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="p-3 rounded-xl border border-[var(--border)] text-center">
+              <div class="text-lg font-black text-[var(--success)]">7 أيام</div>
+              <div class="text-xs text-[var(--muted-foreground)]">أول أسبوع مجاناً لكل مكتب</div>
+            </div>
+            <div class="p-3 rounded-xl border border-[var(--border)] text-center">
+              <div class="text-lg font-black text-[var(--primary)]">2 ج.م</div>
+              <div class="text-xs text-[var(--muted-foreground)]">خصم فوري لكل أوردر</div>
+            </div>
+            <div class="p-3 rounded-xl border border-[var(--border)] text-center">
+              <div class="text-lg font-black text-[var(--warning)]">-50 ج.م</div>
+              <div class="text-xs text-[var(--muted-foreground)]">حد سماح لمنع التوقف المفاجئ</div>
+            </div>
+            <div class="p-3 rounded-xl border border-[var(--border)] text-center">
+              <div class="text-lg font-black text-[var(--foreground)] font-mono">01050292410</div>
+              <div class="text-xs text-[var(--muted-foreground)]">إنستاباي + فودافون كاش</div>
+            </div>
+          </div>
+        `
+      },
+      {
+        tab: '2. المسارات والنسخ',
+        badge: 'خريطة الملفات والروابط',
+        title: 'مسارات التطبيقات ونسخ التشغيل (موبايل + سطح المكتب + GitHub)',
+        subtitle: 'اضغط على زر "نسخ" بجانب أي مسار لاستخدامه فوراً:',
+        render: () => {
+          const items = [
+            { name: 'تطبيق المكتب والمندوب (Android APK)', desc: 'يُرسل لأصحاب المكاتب والمناديب — به بوابتان منفصلتان بدون لوحة الإدارة', path: 'd:\\LINE LAND\\LINE_LAND.apk' },
+            { name: 'داشبورد الإدارة للموبايل (Android APK)', desc: 'لك أنت فقط — يتثبت بجانب التطبيق الأساسي بدون تعارض', path: 'd:\\LINE LAND\\LINE_LAND_Admin.apk' },
+            { name: 'اختصار داشبورد الإدارة على سطح المكتب', desc: 'اضغط عليه مرتين لفتح لوحة التحكم على اللاب توب فوراً', path: 'C:\\Users\\pc gaming store\\OneDrive\\Desktop\\LINE LAND Admin Dashboard.lnk' },
+            { name: 'ملف تشغيل داشبورد اللاب توب والسيرفر', desc: 'يفتح http://localhost:8080/admin/ في المتصفح', path: 'd:\\LINE LAND\\start_admin_dashboard.bat' },
+            { name: 'ملف الرفع التلقائي على GitHub', desc: 'اضغط عليه مرتين وسجل دخولك لـ GitHub للرفع الفوري', path: 'd:\\LINE LAND\\push_to_github.bat' },
+            { name: 'كود Google Drive Apps Script', desc: 'حساب ahmedaboelnga80@gmail.com لرفع ملفات PDF', path: 'd:\\LINE LAND\\google_drive_script\\Code.gs' },
+            { name: 'رابط الويب للمكتب والمندوب (GitHub Pages)', desc: 'يعمل على أندرويد وآيفون وأي كمبيوتر بعد الرفع', path: 'https://ahmedaboelnga80-beep.github.io/Linelanda/' },
+            { name: 'رابط داشبورد الإدارة أونلاين (GitHub Pages)', desc: 'افتح داشبورد الإدارة من أي مكان في العالم', path: 'https://ahmedaboelnga80-beep.github.io/Linelanda/admin/' },
+          ];
+          return `
+            <div class="space-y-2.5 mt-4">
+              ${items.map((it) => `
+                <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] flex flex-wrap items-center justify-between gap-2">
+                  <div class="min-w-0 flex-1">
+                    <div class="font-bold text-xs sm:text-sm">${it.name}</div>
+                    <div class="text-xs text-[var(--muted-foreground)]">${it.desc}</div>
+                    <div dir="ltr" class="text-xs font-mono text-[var(--link)] mt-1 break-all text-right">${it.path}</div>
+                  </div>
+                  <button onclick="copyText(${JSON.stringify(it.path)})" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-bold hover:opacity-80 cursor-pointer shrink-0">نسخ</button>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        }
+      },
+      {
+        tab: '3. كيفية التسجيل',
+        badge: 'الخطوة الأولى في LINE_LAND.apk',
+        title: 'كيفية التسجيل في التطبيق: بوابة المكتب مقابل بوابة المندوب',
+        subtitle: 'في أول شاشة من تطبيق LINE_LAND.apk يختار المستخدم نوع حسابه من البطاقتين في الأعلى:',
+        render: () => `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+            <div class="p-4 rounded-2xl border-2 border-[var(--primary)] bg-[var(--background)] space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="font-extrabold text-sm">1) تسجيل مكتب دليفري جديد</span>
+                <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--primary)]">7 أيام مجاناً</span>
+              </div>
+              <ol class="text-xs space-y-2 text-[var(--foreground)] list-decimal list-inside leading-relaxed">
+                <li>اختر بطاقة <strong>"مكتب دليفري"</strong> ثم اضغط <strong>"تسجيل مكتب جديد"</strong>.</li>
+                <li>أدخل: <strong>اسم المكتب</strong>، <strong>اسم صاحب المكتب</strong>، <strong>المحافظة/المنطقة</strong>، <strong>رقم الموبايل</strong>، و<strong>رقم سري (PIN من 4 أرقام)</strong>.</li>
+                <li>اضغط <strong>"تسجيل كمكتب (أول أسبوع مجاناً)"</strong>.</li>
+                <li>يُحفظ المكتب فوراً في قاعدة البيانات (Firebase) بجدول <code class="font-mono">offices</code> ويفتح لك <strong>لوحة تحكم المكتب</strong> مباشرةً برصيد 7 أيام مجانية.</li>
+              </ol>
+            </div>
+
+            <div class="p-4 rounded-2xl border-2 border-[var(--success)] bg-[var(--background)] space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="font-extrabold text-sm">2) تسجيل مندوب / دليفري جديد</span>
+                <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--success)]">بموافقة المكتب</span>
+              </div>
+              <ol class="text-xs space-y-2 text-[var(--foreground)] list-decimal list-inside leading-relaxed">
+                <li>اختر بطاقة <strong>"مندوب / دليفري"</strong> (تتحول الشاشة للهوية الخضراء المخصصة للطيارين) ثم اضغط <strong>"تسجيل مندوب جديد"</strong>.</li>
+                <li>أدخل: <strong>الاسم بالكامل</strong>، <strong>رقم الموبايل</strong>، <strong>الرقم السري (PIN)</strong>، <strong>المنطقة</strong>، و<strong>وسيلة التوصيل</strong> (موتوسيكل/سكوتر/سيارة/دراجة).</li>
+                <li>اختر <strong>مكتب الدليفري التابع له</strong> من القائمة المسجّلة في قاعدة البيانات (أو "سأختار المكتب لاحقاً").</li>
+                <li>يُحفظ المندوب بجدول <code class="font-mono">drivers</code> بحالة <strong>"بانتظار موافقة المكتب"</strong> حتى يقبله صاحب المكتب.</li>
+              </ol>
+            </div>
+          </div>
+          <div class="mt-4 p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs text-[var(--muted-foreground)]">
+            <strong>حماية الفصل بين الأدوار:</strong> لا يمكن لمندوب الدخول من بوابة المكتب، ولا يمكن لصاحب مكتب الدخول من بوابة المندوب، ولا تظهر لوحة الإدارة (Admin) نهائياً في تطبيق العملاء.
+          </div>
+        `
+      },
+      {
+        tab: '4. قبول المندوب',
+        badge: 'دورة اعتماد المناديب الجدد',
+        title: 'كيف يقبل صاحب المكتب المندوب الجديد بعد تسجيله؟',
+        subtitle: 'دورة واضحة تمنع أي مندوب غريب من الدخول على أوردرات المكتب بدون موافقة:',
+        render: () => `
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 mt-5">
+            <div class="p-3.5 rounded-2xl border border-[var(--border)] bg-[var(--background)] space-y-1.5">
+              <div class="text-xs font-black text-[var(--primary)]">خطوة 1</div>
+              <div class="font-bold text-sm">المندوب يسجّل</div>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">يسجل بياناته ويختار مكتبك، فتظهر له شاشة "طلبك قيد مراجعة مكتب ...".</p>
+            </div>
+            <div class="p-3.5 rounded-2xl border border-[var(--border)] bg-[var(--background)] space-y-1.5">
+              <div class="text-xs font-black text-[var(--warning)]">خطوة 2</div>
+              <div class="font-bold text-sm">تنبيه لصاحب المكتب</div>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">يظهر رقم إشعار أحمر فوق تبويب <strong>"الطيارين"</strong> وكارت طلبات انضمام جدد بالأعلى.</p>
+            </div>
+            <div class="p-3.5 rounded-2xl border border-[var(--border)] bg-[var(--background)] space-y-1.5">
+              <div class="text-xs font-black text-[var(--success)]">خطوة 3</div>
+              <div class="font-bold text-sm">القبول وتحديد العمولة</div>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">يضغط المكتب <strong>"قبول المندوب"</strong> ويحدد عمولته (نسبة % من التوصيل أو مبلغ ثابت للأوردر) أو يرفض.</p>
+            </div>
+            <div class="p-3.5 rounded-2xl border border-[var(--border)] bg-[var(--background)] space-y-1.5">
+              <div class="text-xs font-black text-[var(--primary)]">خطوة 4</div>
+              <div class="font-bold text-sm">بدء الشغل فوراً</div>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">تفتح شاشة الأوردرات للمندوب تلقائياً ويظهر في قائمة التوزيع السريع لدى الدسباتشر.</p>
+            </div>
+          </div>
+          <div class="mt-5 p-4 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs space-y-1.5">
+            <div class="font-bold">طريقتان إضافيتان في تبويب "الطيارين" بالمكتب:</div>
+            <div class="text-[var(--muted-foreground)]">• <strong>إضافة طيار يدوياً:</strong> يضيف المكتب بيانات الطيار مباشرةً ويعطيه رقم الموبايل والـ PIN للدخول فوراً.</div>
+            <div class="text-[var(--muted-foreground)]">• <strong>ربط مندوب مسجّل:</strong> لو المندوب مسجّل مسبقاً بدون مكتب، يدخل المكتب رقم موبايله فقط ليضمه بضغطة واحدة.</div>
+          </div>
+        `
+      },
+      {
+        tab: '5. لوحة المكتب (الأوردرات)',
+        badge: 'تطبيق المكتب والدسباتشر',
+        title: 'استخدام لوحة المكتب: تسجيل الأوردر السريع في أقل من 15 ثانية',
+        subtitle: 'مصممة للعمل وقت الذروة عند استقبال الأوردرات بالتليفون أو الواتساب:',
+        render: () => `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+            <div class="p-4 rounded-2xl border border-[var(--border)] bg-[var(--background)] space-y-2.5">
+              <div class="font-extrabold text-sm">خطوات تسجيل أوردر جديد (زر "+ أوردر سريع")</div>
+              <ol class="text-xs space-y-2 list-decimal list-inside leading-relaxed">
+                <li><strong>اكتب رقم تليفون العميل:</strong> لو العميل طلب منك قبل كده، السيستم بيكمل <strong>الاسم والعنوان تلقائياً</strong> مع شارة "عميل مسجّل سابقاً ✓".</li>
+                <li>اكتب اسم المحل أو المطعم (اختياري — ينفع للمطاعم والمحلات وشركات الشحن).</li>
+                <li>أدخل <strong>قيمة الأوردر (COD)</strong> + <strong>رسوم التوصيل</strong> (يحسب السيستم إجمالي التحصيل تلقائياً).</li>
+                <li>اختر <strong>الطيار بضغطة واحدة</strong> (المتاحين بالأخضر أولاً، مع عدد الأوردرات الشغالة مع كل طيار).</li>
+                <li>اضغط <strong>"تسجيل وإرسال الأوردر"</strong> — يصل للطيار فوراً ويُخصم 2 ج.م (أو مجاناً خلال الأسبوع الأول).</li>
+              </ol>
+            </div>
+            <div class="p-4 rounded-2xl border border-[var(--border)] bg-[var(--background)] space-y-2.5">
+              <div class="font-extrabold text-sm">مميزات لوحة المتابعة الحية (الأوردرات)</div>
+              <ul class="text-xs space-y-2 text-[var(--muted-foreground)] leading-relaxed">
+                <li>• <strong>شريط المحفظة الذكي بالأعلى:</strong> يوضح الأيام المجانية المتبقية أو الرصيد الحالي أو عدد الأوردرات المتبقية داخل حد السماح (-50 ج.م).</li>
+                <li>• <strong>بحث وفلاتر فورية:</strong> ابحث برقم العميل، الاسم، كود الأوردر، أو المحل، وصفّي حسب الحالة (شغالة / جديد / مع الطيار / تم التسليم / مرتجع).</li>
+                <li>• <strong>تواصل بضغطة زر:</strong> اتصال مباشر بالعميل أو إرسال رسالة واتساب جاهزة بتفاصيل الأوردر والمبلغ.</li>
+                <li>• <strong>عرض صورة التسليم وملف PDF:</strong> بمجرد تسليم الطيار، يظهر زر لمعاينة صورة المنتج وفتح ملف الـ PDF على Drive.</li>
+              </ul>
+            </div>
+          </div>
+        `
+      },
+      {
+        tab: '6. تقفيل العُهدة اليومية',
+        badge: 'أهم ميزة لصاحب المكتب',
+        title: 'شاشة تقفيل العُهدة اليومية للمناديب بدون أي خناقات حسابات',
+        subtitle: 'كل أوردرات اليوم لكل طيار محسوبة بالقرش أوتوماتيك:',
+        render: () => `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+            <div class="p-4 rounded-2xl border border-[var(--border)] bg-[var(--background)] space-y-2">
+              <div class="font-extrabold text-sm">ماذا تحسب الشاشة تلقائياً لكل طيار؟</div>
+              <div class="space-y-1.5 text-xs pt-1">
+                <div class="flex justify-between py-1 border-b border-[var(--border)]"><span>عدد الأوردرات المسلمة والمرتجعة</span><strong>تلقائي</strong></div>
+                <div class="flex justify-between py-1 border-b border-[var(--border)]"><span>إجمالي قيمة البضاعة (COD) + رسوم التوصيل</span><strong>الكاش في إيد الطيار</strong></div>
+                <div class="flex justify-between py-1 border-b border-[var(--border)]"><span>عمولة الطيار (% أو مبلغ ثابت)</span><strong>تُخصم من الكاش</strong></div>
+                <div class="flex justify-between py-1 border-b border-[var(--border)]"><span>خيار "مساهمة المندوب 1 ج.م / أوردر"</span><strong class="text-[var(--warning)]">اختياري (مفتاح تشغيل)</strong></div>
+                <div class="flex justify-between py-1.5 font-extrabold text-[var(--success)]"><span>صافي المطلوب توريده من الطيار للمكتب</span><span>محسوب بدقة 100%</span></div>
+              </div>
+            </div>
+            <div class="p-4 rounded-2xl border border-[var(--border)] bg-[var(--background)] space-y-3">
+              <div class="font-extrabold text-sm">خطوات التقفيل آخر اليوم</div>
+              <ol class="text-xs space-y-2 list-decimal list-inside leading-relaxed">
+                <li>افتح تبويب <strong>"تقفيل العُهدة"</strong> في لوحة المكتب.</li>
+                <li>فعّل أو أوقف ميزة <strong>"مساهمة المندوب في السيستم (1 ج.م)"</strong> حسب اتفاقك مع المناديب.</li>
+                <li>استلم المبلغ الصافي الظاهر بالأخضر من الطيار واضغط <strong>"تأكيد استلام وتقفيل عُهدة الطيار"</strong>.</li>
+                <li>يُصفّر حساب اليوم للطيار ويُحفظ إيصال دائم في <strong>"سجل التقفيلات السابقة"</strong> بالتاريخ والوقت.</li>
+              </ol>
+            </div>
+          </div>
+        `
+      },
+      {
+        tab: '7. المحفظة والشحن',
+        badge: 'حاسبة تفاعلية + دورة الشحن',
+        title: 'نظام المحفظة والشحن عبر إنستاباي وفودافون كاش (01050292410)',
+        subtitle: 'جرّب الحاسبة التفاعلية لترى كيف يعمل الرصيد وخصم الـ 2 ج.م وحد السماح (-50 ج.م):',
+        render: () => `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+            <div class="p-4 rounded-2xl border border-[var(--border)] bg-[var(--background)] space-y-3">
+              <div class="font-extrabold text-sm">خطوات شحن المحفظة من صاحب المكتب</div>
+              <ol class="text-xs space-y-2 list-decimal list-inside leading-relaxed">
+                <li>يفتح المكتب تبويب <strong>"المحفظة"</strong> وينسخ الرقم المعتمد <strong dir="ltr" class="font-mono text-[var(--primary)]">01050292410</strong> بضغطة زر.</li>
+                <li>يحوّل المبلغ المطلوب (100 / 250 / 500 / 1000 ج.م) عبر <strong>إنستاباي</strong> أو <strong>فودافون كاش</strong>.</li>
+                <li>يختار طريقة التحويل، يكتب المبلغ، ويرفع <strong>صورة السكرين شوت</strong> من المعرض أو الكاميرا ويضغط إرسال.</li>
+                <li><strong>مهم:</strong> لا يُضاف الرصيد تلقائياً؛ ينتظر مراجعتك في داشبورد الإدارة والضغط على <strong>"تأكيد وإضافة الرصيد"</strong>.</li>
+                <li>حتى وقت المراجعة يعمل المكتب طبيعياً داخل <strong>حد السماح (-50 ج.م)</strong>؛ وعند الشحن يُخصم السالب أوتوماتيك.</li>
+              </ol>
+            </div>
+
+            <div class="p-4 rounded-2xl border border-[var(--border)] bg-[var(--background)] space-y-3">
+              <div class="font-extrabold text-sm">حاسبة دخل السيستم من المكاتب</div>
+              <div class="space-y-2 text-xs">
+                <label class="flex justify-between">
+                  <span>عدد المكاتب المشتركة:</span>
+                  <strong id="calcOfficesOut" class="tabular-nums">10 مكاتب</strong>
+                </label>
+                <input id="calcOffices" type="range" min="1" max="50" value="10" oninput="updateCalc()" class="w-full accent-[var(--primary)]" />
+                <label class="flex justify-between">
+                  <span>متوسط أوردرات كل مكتب يومياً:</span>
+                  <strong id="calcOrdersOut" class="tabular-nums">60 أوردر / يوم</strong>
+                </label>
+                <input id="calcOrders" type="range" min="10" max="200" step="5" value="60" oninput="updateCalc()" class="w-full accent-[var(--primary)]" />
+              </div>
+              <div class="grid grid-cols-2 gap-2 pt-2">
+                <div class="p-3 rounded-xl bg-[var(--card)] border border-[var(--border)] text-center">
+                  <div class="text-xs text-[var(--muted-foreground)]">الدخل اليومي</div>
+                  <div id="calcDaily" class="text-base font-black text-[var(--primary)] tabular-nums">1,200 ج.م</div>
+                </div>
+                <div class="p-3 rounded-xl bg-[var(--card)] border border-[var(--border)] text-center">
+                  <div class="text-xs text-[var(--muted-foreground)]">الدخل الشهري (30 يوم)</div>
+                  <div id="calcMonthly" class="text-base font-black text-[var(--success)] tabular-nums">36,000 ج.م</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        tab: '8. تطبيق المندوب',
+        badge: 'واجهة الطيار المستقلة',
+        title: 'استخدام واجهة المندوب / الدليفري على الموبايل',
+        subtitle: 'واجهة مبسطة بأزرار كبيرة مناسبة للطيار أثناء الحركة في الشارع:',
+        render: () => `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+            <div class="p-4 rounded-2xl border border-[var(--border)] bg-[var(--background)] space-y-2.5">
+              <div class="font-extrabold text-sm">1. تبويب "أوردراتي الحالية"</div>
+              <ul class="text-xs space-y-2 text-[var(--muted-foreground)] leading-relaxed">
+                <li>• <strong>تبديل الحالة بأعلى الشاشة:</strong> (متاح / في أوردر / إجازة) — تظهر فوراً على شاشة الدسباتشر بالمكتب.</li>
+                <li>• <strong>كارت الأوردر الواضح:</strong> يظهر <strong>المبلغ المطلوب تحصيله</strong> بخط كبير واضح، اسم المحل، اسم العميل، العنوان، وأي ملاحظات.</li>
+                <li>• <strong>3 أزرار وصول سريع:</strong> اتصال مباشر بالعميل، فتح محادثة واتساب جاهزة، أو فتح العنوان في <strong>خرائط جوجل</strong>.</li>
+                <li>• <strong>خطوات التنفيذ:</strong> يضغط "استلمت الأوردر (في الطريق)" ← ثم <strong>"تصوير وتسليم (PDF)"</strong> أو <strong>"مرتجع"</strong> مع اختيار سبب المرتجع.</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-2xl border border-[var(--border)] bg-[var(--background)] space-y-2.5">
+              <div class="font-extrabold text-sm">2. تبويب "عُهدتي وحسابي"</div>
+              <ul class="text-xs space-y-2 text-[var(--muted-foreground)] leading-relaxed">
+                <li>• شفافية كاملة للطيار: يرى عدد الأوردرات المسلمة والمرتجعة اليوم.</li>
+                <li>• يرى إجمالي الكاش الذي في يده، <strong>صافي عمولته</strong>، والمبلغ المطلوب توريده للمكتب بالظبط.</li>
+                <li>• يرى حالة كل أوردر منتهٍ (تم التقفيل ✓ أم عُهدة مفتوحة) مع شارة <strong>"PDF مرفوع على Google Drive ✓"</strong> وإمكانية فتح الملف أو إعادة رفعه.</li>
+              </ul>
+            </div>
+          </div>
+        `
+      },
+      {
+        tab: '9. تصوير المنتج + PDF',
+        badge: 'أرشفة Google Drive التلقائية',
+        title: 'تصوير المنتج أثناء التسليم ورفع ملف PDF على Google Drive',
+        subtitle: 'دليل إثبات تسليم موثّق بالصورة والوقت والمبلغ يُحفظ تلقائياً في حسابك ahmedaboelnga80@gmail.com:',
+        render: () => `
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 mt-4">
+            <div class="p-3.5 rounded-2xl border border-[var(--border)] bg-[var(--background)] space-y-1.5">
+              <div class="text-xs font-black text-[var(--primary)]">1. التصوير</div>
+              <p class="text-xs text-[var(--muted-foreground)]">عند ضغط المندوب <strong>"تصوير وتسليم (PDF)"</strong> تفتح الكاميرا لالتقاط صورة المنتج أمام العميل.</p>
+            </div>
+            <div class="p-3.5 rounded-2xl border border-[var(--border)] bg-[var(--background)] space-y-1.5">
+              <div class="text-xs font-black text-[var(--primary)]">2. توليد PDF</div>
+              <p class="text-xs text-[var(--muted-foreground)]">يولّد التطبيق ملف PDF عربي رسمي يشمل كود الأوردر، المكتب، المندوب، العميل، المبلغ، التوقيت، و<strong>صورة المنتج</strong>.</p>
+            </div>
+            <div class="p-3.5 rounded-2xl border border-[var(--border)] bg-[var(--background)] space-y-1.5">
+              <div class="text-xs font-black text-[var(--success)]">3. الرفع على Drive</div>
+              <p class="text-xs text-[var(--muted-foreground)]">يُرفع تلقائياً إلى <code class="font-mono">LINE LAND - Delivery Proofs / اسم المكتب</code> في حسابك.</p>
+            </div>
+            <div class="p-3.5 rounded-2xl border border-[var(--border)] bg-[var(--background)] space-y-1.5">
+              <div class="text-xs font-black text-[var(--warning)]">4. العرض والمراجعة</div>
+              <p class="text-xs text-[var(--muted-foreground)]">يظهر رابط ملف الـ PDF وصورة المنتج فوراً للمكتب ولك في تبويب <strong>"إثباتات PDF"</strong> بالداشبورد.</p>
+            </div>
+          </div>
+
+          <div class="mt-4 p-4 rounded-2xl border-2 border-[var(--warning)] bg-[var(--background)] space-y-2">
+            <div class="font-extrabold text-sm text-[var(--warning)]">تنبيه مهم لتفعيل رابط الـ Script الخاص بك (خطوة 10 ثواني):</div>
+            <p class="text-xs leading-relaxed">
+              رابطك مدمج الآن تلقائياً داخل التطبيقات كلها، لكن عند اختباره أعطى <strong>403 Forbidden</strong> لأن الصلاحية مضبوطة على "أنا فقط".
+              افتح <code class="font-mono">script.google.com</code> ← <strong>Deploy ← Manage deployments ← أيقونة القلم (Edit)</strong> ← اختر في <strong>Who has access</strong>: <strong>Anyone (أي شخص)</strong> ← اضغط <strong>Deploy</strong>.
+            </p>
+          </div>
+        `
+      },
+      {
+        tab: '10. داشبورد الإدارة',
+        badge: 'لوحة التحكم الخاصة بك وحدك',
+        title: 'استخدام داشبورد الإدارة على سطح المكتب وموبايلك (Admin)',
+        subtitle: 'دخول الإدارة الافتراضي: الموبايل 01050292410 — الرقم السري 1234 (قابل للتغيير من الإعدادات):',
+        render: () => `
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-4">
+            <div class="p-3.5 rounded-2xl border border-[var(--border)] bg-[var(--background)] space-y-1.5">
+              <div class="font-extrabold text-sm text-[var(--primary)]">1. تبويب نظرة عامة</div>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">إجمالي المكاتب، المكاتب في الأسبوع المجاني، المكاتب الموقوفة (-50 ج.م)، إجمالي إيرادات الأوردرات، إجمالي الشحن المؤكد، وحالة اتصال Firebase و Drive.</p>
+            </div>
+            <div class="p-3.5 rounded-2xl border border-[var(--border)] bg-[var(--background)] space-y-1.5">
+              <div class="font-extrabold text-sm text-[var(--warning)]">2. تبويب طلبات الشحن</div>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">كل تحويلات إنستاباي وفودافون كاش المرفوعة. اضغط على صورة الإيصال لتكبيرها ومراجعتها، ثم اضغط <strong>"تأكيد وإضافة الرصيد"</strong> أو <strong>"رفض"</strong> مع ذكر السبب.</p>
+            </div>
+            <div class="p-3.5 rounded-2xl border border-[var(--border)] bg-[var(--background)] space-y-1.5">
+              <div class="font-extrabold text-sm text-[var(--success)]">3. تبويب المكاتب</div>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">متابعة كل مكتب مسجل ورصيده وأوردراته ومناديبه، مع أزرار: <strong>تعديل الرصيد (+/-)</strong>، <strong>+7 أيام مجانية</strong>، أو <strong>إيقاف / تفعيل</strong> المكتب.</p>
+            </div>
+            <div class="p-3.5 rounded-2xl border border-[var(--border)] bg-[var(--background)] space-y-1.5">
+              <div class="font-extrabold text-sm text-[var(--primary)]">4. تبويب إثباتات PDF</div>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">معرض كامل لكل الأوردرات المسلّمة بصورة المنتج + زر فتح ملف الـ PDF مباشرةً على Google Drive أو إعادة رفعه.</p>
+            </div>
+            <div class="p-3.5 rounded-2xl border border-[var(--border)] bg-[var(--background)] space-y-1.5 sm:col-span-2">
+              <div class="font-extrabold text-sm text-[var(--foreground)]">5. تبويب الإعدادات والأمان</div>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">تغيير رقم التحويل (01050292410)، سعر الأوردر، أيام التجربة، حد السماح، رابط Google Drive Script، تغيير الرقم السري للأدمن، وزر <strong>"مسح بيانات التجربة والبدء الفعلي النظيف"</strong> عند الانطلاق.</p>
+            </div>
+          </div>
+        `
+      },
+      {
+        tab: '11. خطة الإطلاق والحسابات',
+        badge: 'جاهز للعمل الفعلي الآن',
+        title: 'خطوات الإطلاق الفعلي + حسابات التجربة الجاهزة',
+        subtitle: 'ثلاث خطوات سريعة ويصبح كل شيء شغالاً أونلاين 24/7 بين كل الأجهزة:',
+        render: () => `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+            <div class="p-4 rounded-2xl border border-[var(--border)] bg-[var(--background)] space-y-2.5">
+              <div class="font-extrabold text-sm">قائمة الإطلاق النهائي (3 دقائق)</div>
+              <ol class="text-xs space-y-2 list-decimal list-inside leading-relaxed">
+                <li><strong>صلاحية Google Drive Script:</strong> غيّر Access إلى <strong>Anyone</strong> في Apps Script ليبدأ الرفع الفوري لملفات PDF على <code class="font-mono">ahmedaboelnga80@gmail.com</code>.</li>
+                <li><strong>ربط Firebase:</strong> أنشئ Realtime Database في Firebase Console والصق الرابط في زر <strong>"ربط Firebase"</strong> (أو أرسله لنا لدمجه تلقائياً داخل الـ APK).</li>
+                <li><strong>الرفع على GitHub:</strong> اضغط مرتين على <code class="font-mono">push_to_github.bat</code> ثم فعّل <strong>Settings → Pages → GitHub Actions</strong>.</li>
+              </ol>
+            </div>
+            <div class="p-4 rounded-2xl border border-[var(--border)] bg-[var(--background)] space-y-2">
+              <div class="font-extrabold text-sm">حسابات التجربة المدمجة (الرقم السري للكل: 1234)</div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs text-right border-collapse">
+                  <thead>
+                    <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                      <th class="py-1.5">الحساب</th>
+                      <th class="py-1.5">الموبايل</th>
+                      <th class="py-1.5">التجربة</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-[var(--border)]">
+                    <tr><td class="py-1.5 font-bold">إدارة LINE LAND</td><td dir="ltr" class="font-mono">01050292410</td><td>داشبورد الإدارة</td></tr>
+                    <tr><td class="py-1.5 font-bold">مكتب الصقر السريع</td><td dir="ltr" class="font-mono">01001112222</td><td>رصيد منخفض + طلب مندوب</td></tr>
+                    <tr><td class="py-1.5 font-bold">مكتب النيل</td><td dir="ltr" class="font-mono">01003334444</td><td>أسبوع مجاني (0 ج.م)</td></tr>
+                    <tr><td class="py-1.5 font-bold">مكتب الفهد</td><td dir="ltr" class="font-mono">01005556666</td><td>موقوف (-50 ج.م)</td></tr>
+                    <tr><td class="py-1.5 font-bold">كابتن كريم (معتمد)</td><td dir="ltr" class="font-mono">01112223333</td><td>أوردرات + تصوير PDF</td></tr>
+                    <tr><td class="py-1.5 font-bold">كابتن طارق (جديد)</td><td dir="ltr" class="font-mono">01155667788</td><td>بانتظار موافقة المكتب</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    let current = 0;
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      const t = document.getElementById('toast');
+      t.style.opacity = '1';
+      setTimeout(() => { t.style.opacity = '0'; }, 1800);
+    }
+
+    function updateCalc() {
+      const offices = Number(document.getElementById('calcOffices').value);
+      const orders = Number(document.getElementById('calcOrders').value);
+      const daily = offices * orders * 2;
+      const monthly = daily * 30;
+      document.getElementById('calcOfficesOut').textContent = offices + ' مكتب';
+      document.getElementById('calcOrdersOut').textContent = orders + ' أوردر / يوم';
+      document.getElementById('calcDaily').textContent = daily.toLocaleString('en-US') + ' ج.م';
+      document.getElementById('calcMonthly').textContent = monthly.toLocaleString('en-US') + ' ج.م';
+    }
+
+    function renderSlide() {
+      const s = slides[current];
+      const stage = document.getElementById('slideStage');
+      stage.classList.remove('slide-fade');
+      void stage.offsetWidth;
+      stage.classList.add('slide-fade');
+
+      stage.innerHTML = `
+        <div class="space-y-1.5 pb-4 border-b border-[var(--border)]">
+          <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--primary)]">${s.badge}</span>
+          <h1 class="text-lg sm:text-2xl font-black leading-snug">${s.title}</h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">${s.subtitle}</p>
+        </div>
+        ${s.render()}
+      `;
+
+      document.getElementById('slideCounter').textContent = `${current + 1} / ${slides.length}`;
+      document.getElementById('prevBtn').disabled = current === 0;
+      document.getElementById('prevBtn').style.opacity = current === 0 ? '0.45' : '1';
+      document.getElementById('nextBtn').textContent = current === slides.length - 1 ? 'البداية' : 'التالي';
+
+      const nav = document.getElementById('slideNav');
+      nav.innerHTML = slides.map((item, i) => `
+        <button onclick="goTo(${i})" class="px-3 py-1.5 rounded-xl text-xs font-bold border cursor-pointer transition ${
+          i === current
+            ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+            : 'bg-[var(--card)] text-[var(--muted-foreground)] border-[var(--border)] hover:opacity-85'
+        }">${item.tab}</button>
+      `).join('');
+
+      if (current === 6) updateCalc();
+    }
+
+    function goTo(idx) {
+      current = idx;
+      renderSlide();
+    }
+
+    document.getElementById('prevBtn').onclick = () => {
+      if (current > 0) { current--; renderSlide(); }
+    };
+    document.getElementById('nextBtn').onclick = () => {
+      current = current === slides.length - 1 ? 0 : current + 1;
+      renderSlide();
+    };
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') {
+        if (current < slides.length - 1) { current++; renderSlide(); }
+      } else if (e.key === 'ArrowRight') {
+        if (current > 0) { current--; renderSlide(); }
+      }
+    });
+
+    renderSlide();
+  </script>
+</body>
+</html>
+

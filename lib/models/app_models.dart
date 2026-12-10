@@ -121,7 +121,8 @@ class SystemSettings {
     this.graceLimitEgp = 50.0,
     this.lowBalanceThresholdEgp = 50.0,
     this.driveOwnerEmail = 'ahmedaboelnga80@gmail.com',
-    this.driveWebhookUrl = '',
+    this.driveWebhookUrl =
+        'https://script.google.com/macros/s/AKfycbyBIPylQDakzFW1lUTBC0OftBXSvmc0xnyYoPZk3oac8iHFs7dQbLR91nOMURXtM0Vk/exec',
   });
 
   SystemSettings copyWith({
@@ -172,7 +173,9 @@ class SystemSettings {
             (json['lowBalanceThresholdEgp'] as num?)?.toDouble() ?? 50.0,
         driveOwnerEmail:
             json['driveOwnerEmail'] as String? ?? 'ahmedaboelnga80@gmail.com',
-        driveWebhookUrl: json['driveWebhookUrl'] as String? ?? '',
+        driveWebhookUrl: (json['driveWebhookUrl'] as String?)?.trim().isNotEmpty == true
+            ? json['driveWebhookUrl'] as String
+            : 'https://script.google.com/macros/s/AKfycbyBIPylQDakzFW1lUTBC0OftBXSvmc0xnyYoPZk3oac8iHFs7dQbLR91nOMURXtM0Vk/exec',
       );
 }
 

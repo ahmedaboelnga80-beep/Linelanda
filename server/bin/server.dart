@@ -200,7 +200,8 @@ Map<String, dynamic> _defaultEmptyState() {
       'graceLimitEgp': 50.0,
       'lowBalanceThresholdEgp': 50.0,
       'driveOwnerEmail': 'ahmedaboelnga80@gmail.com',
-      'driveWebhookUrl': '',
+      'driveWebhookUrl':
+          'https://script.google.com/macros/s/AKfycbyBIPylQDakzFW1lUTBC0OftBXSvmc0xnyYoPZk3oac8iHFs7dQbLR91nOMURXtM0Vk/exec',
     },
     'users': [
       {
